@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo/material-symbols": "^0.1.1",
+    "@expo/ui": "~58.1.0",
     "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "^7.0.9",
     "@shopify/flash-list": "2.3.2",

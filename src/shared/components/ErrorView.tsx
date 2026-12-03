@@ -1,7 +1,10 @@
+import { Button } from '@expo/ui';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import ThemedHost from './ThemedHost';
 
 import { useThemedStyles, type Theme } from '@/theme';
+import Spinner from './Spinner';
 
 interface ErrorViewProps {
   message: string;
@@ -33,20 +36,12 @@ export default function ErrorView(props: ErrorViewProps) {
       >
         {message}
       </Text>
-      <Pressable
-        onPress={onRetry}
-        disabled={isRetrying}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: isRetrying, busy: isRetrying }}
-        style={({ pressed }) => [
-          styles.button,
-          compact && styles.buttonCompact,
-          (pressed || isRetrying) && styles.buttonDimmed,
-        ]}
-      >
-        {isRetrying ? <ActivityIndicator size="small" color={theme.colors.onPrimary} /> : null}
-        <Text style={styles.buttonLabel}>Réessayer</Text>
-      </Pressable>
+      <View style={styles.action}>
+        {isRetrying ? <Spinner color={theme.colors.primary} /> : null}
+        <ThemedHost matchContents seedColor={theme.colors.primary}>
+          <Button label="Réessayer" onPress={onRetry} disabled={isRetrying} />
+        </ThemedHost>
+      </View>
     </View>
   );
 
@@ -76,16 +71,5 @@ const createStyles = ({ colors, spacing, radius, typography }: Theme) =>
     },
     message: { ...typography.body, color: colors.text, textAlign: 'center' },
     messageCompact: { ...typography.caption, flex: 1, textAlign: 'left' },
-    button: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      backgroundColor: colors.primary,
-      borderRadius: radius.md,
-      paddingVertical: spacing.md,
-      paddingHorizontal: spacing.xl,
-    },
-    buttonCompact: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
-    buttonDimmed: { opacity: 0.7 },
-    buttonLabel: { ...typography.bodyStrong, color: colors.onPrimary },
+    action: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   });

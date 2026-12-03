@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Column, Text } from '@expo/ui';
+import { StyleSheet, View } from 'react-native';
+import ThemedHost from './ThemedHost';
 
 import { useThemedStyles, type ColorTokens, type Theme } from '@/theme';
 
@@ -16,13 +18,21 @@ export default function StatTile(props: StatTileProps) {
 
   return (
     <View style={styles.tile}>
-      <Text style={[styles.value, { color: theme.colors[tone] }]}>{value}</Text>
-      <Text style={styles.label}>{label}</Text>
+      <ThemedHost matchContents={{ vertical: true }} style={styles.content}>
+        <Column alignment="center" spacing={theme.spacing.xs}>
+          <Text textStyle={{ fontSize: 24, fontWeight: '700', color: theme.colors[tone], textAlign: 'center' }}>
+            {String(value)}
+          </Text>
+          <Text textStyle={{ ...theme.typography.caption, color: theme.colors.textMuted, textAlign: 'center' }}>
+            {label}
+          </Text>
+        </Column>
+      </ThemedHost>
     </View>
   );
 }
 
-const createStyles = ({ colors, spacing, radius, typography }: Theme) =>
+const createStyles = ({ colors, spacing, radius }: Theme) =>
   StyleSheet.create({
     tile: {
       flex: 1, // les tuiles d'une même ligne se partagent la largeur à parts égales
@@ -30,18 +40,7 @@ const createStyles = ({ colors, spacing, radius, typography }: Theme) =>
       borderRadius: radius.md,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
-      paddingVertical: spacing.md,
-      paddingHorizontal: spacing.md,
-      alignItems: 'center',
+      padding: spacing.md,
     },
-    value: {
-      fontSize: 24,
-      fontWeight: '700',
-    },
-    label: {
-      ...typography.caption,
-      color: colors.textMuted,
-      marginTop: spacing.xs,
-      textAlign: 'center',
-    },
+    content: { alignSelf: 'stretch' },
   });
