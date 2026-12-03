@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useThemedStyles, type Theme } from '@/theme';
+import Spinner from './Spinner';
 
 interface LoadingViewProps {
   /** En-tête affiché au-dessus de l'indicateur (fourni par la route). */
@@ -17,7 +18,7 @@ export default function LoadingView(props: LoadingViewProps) {
     <View style={styles.screen}>
       {header}
       <View style={styles.body}>
-        <ActivityIndicator size="large" color={theme.colors.primary} accessibilityLabel="Chargement en cours" />
+        <Spinner size="large" color={theme.colors.primary} accessibilityLabel="Chargement en cours" />
       </View>
     </View>
   );

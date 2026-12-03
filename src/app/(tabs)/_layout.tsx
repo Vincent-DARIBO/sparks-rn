@@ -24,21 +24,21 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Catalogue',
-          tabBarIcon: ({ focused, size }) => <TabIcon name="list" size={size} focused={focused} />,
+          tabBarIcon: ({ focused, size }) => <TabIcon name="catalog" size={size} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="scanner"
         options={{
           title: 'Scanner',
-          tabBarIcon: ({ focused, size }) => <TabIcon name="barcode-outline" size={size} focused={focused} />,
+          tabBarIcon: ({ focused, size }) => <TabIcon name="scanner" size={size} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: 'Réglages',
-          tabBarIcon: ({ focused, size }) => <TabIcon name="settings-outline" size={size} focused={focused} />,
+          tabBarIcon: ({ focused, size }) => <TabIcon name="settings" size={size} focused={focused} />,
         }}
       />
     </Tabs>

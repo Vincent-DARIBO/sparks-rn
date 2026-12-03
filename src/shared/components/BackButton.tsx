@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Button, Text } from '@expo/ui';
+import ThemedHost from './ThemedHost';
 
-import { useThemedStyles, type Theme } from '@/theme';
+import { useTheme } from '@/theme';
+import accessibleLabel from './accessibleLabel';
 
 interface BackButtonProps {
   onPress: () => void;
@@ -9,16 +11,13 @@ interface BackButtonProps {
 /** Bouton retour de l'en-tête (fiche produit, y compris pendant son chargement). */
 export default function BackButton(props: BackButtonProps) {
   const { onPress } = props;
-  const { styles } = useThemedStyles(createStyles);
+  const { colors } = useTheme();
 
   return (
-    <Pressable onPress={onPress} hitSlop={12} accessibilityLabel="Retour au catalogue">
-      <Text style={styles.back}>‹</Text>
-    </Pressable>
+    <ThemedHost matchContents>
+      <Button variant="text" onPress={onPress} modifiers={accessibleLabel('Retour au catalogue')}>
+        <Text textStyle={{ fontSize: 36, lineHeight: 36, color: colors.onHeader }}>‹</Text>
+      </Button>
+    </ThemedHost>
   );
 }
-
-const createStyles = ({ colors }: Theme) =>
-  StyleSheet.create({
-    back: { fontSize: 36, lineHeight: 36, color: colors.onHeader },
-  });

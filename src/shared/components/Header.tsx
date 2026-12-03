@@ -1,6 +1,8 @@
+import { Column, Text } from '@expo/ui';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import ThemedHost from './ThemedHost';
 
 import { useThemedStyles, type Theme } from '@/theme';
 
@@ -36,14 +38,18 @@ export default function Header(props: HeaderProps) {
     <View style={[styles.container, safePadding]}>
       <View style={styles.row}>
         {left}
-        <View style={styles.texts}>
-          {/* numberOfLines : un nom de produit trop long est tronqué au lieu de pousser l'en-tête */}
-          <Text style={styles.title} numberOfLines={1}>
-            {title}
-          </Text>
-          {/* Rendu conditionnel : rien n'est affiché si subtitle est absent */}
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        </View>
+        <ThemedHost matchContents={{ vertical: true }} style={styles.texts}>
+          <Column spacing={theme.spacing.xs}>
+            {/* numberOfLines : un nom de produit trop long est tronqué au lieu de pousser l'en-tête */}
+            <Text numberOfLines={1} textStyle={{ ...theme.typography.title, color: theme.colors.onHeader }}>
+              {title}
+            </Text>
+            {/* Rendu conditionnel : rien n'est affiché si subtitle est absent */}
+            {subtitle ? (
+              <Text textStyle={{ ...theme.typography.caption, color: theme.colors.onHeaderMuted }}>{subtitle}</Text>
+            ) : null}
+          </Column>
+        </ThemedHost>
         {right}
       </View>
     </View>
@@ -52,7 +58,7 @@ export default function Header(props: HeaderProps) {
 
 // Fonction définie hors du composant : sa référence est stable, les styles
 // ne sont recréés que lorsque le thème change.
-const createStyles = ({ colors, spacing, typography }: Theme) =>
+const createStyles = ({ colors, spacing }: Theme) =>
   StyleSheet.create({
     container: {
       paddingBottom: spacing.lg,
@@ -65,14 +71,5 @@ const createStyles = ({ colors, spacing, typography }: Theme) =>
     },
     texts: {
       flex: 1, // le titre prend la place laissée par l'élément de gauche
-    },
-    title: {
-      ...typography.title,
-      color: colors.onHeader,
-    },
-    subtitle: {
-      ...typography.caption,
-      color: colors.onHeaderMuted,
-      marginTop: spacing.xs,
     },
   });
